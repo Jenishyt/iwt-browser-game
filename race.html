@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sine Rider - Multiplayer Race</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="race.css">
+</head>
+<body>
+<div id="rotate">Please rotate your phone to landscape</div>
+
+<div id="wrap">
+  <canvas id="c" width="960" height="540"></canvas>
+
+  <!-- HUD (visible while racing) -->
+  <div id="hud" class="hidden">
+    <div class="stat"><span>POSITION</span><b id="hPos">1/1</b></div>
+    <div class="stat"><span>DISTANCE</span><b id="hDist">0 m</b></div>
+    <div class="stat"><span>TIME</span><b id="hTime">0.0 s</b></div>
+    <div class="stat fuel"><span>RACE TRACK</span><div id="track"></div></div>
+  </div>
+  <div id="toast"></div>
+  <div id="count"></div>
+  <div id="fin" class="hidden"></div>
+  <div id="conn" class="hidden">Connection lost - retrying...</div>
+
+  <!-- Screen 1: create or join a room -->
+  <section id="entry" class="screen">
+    <div class="card">
+      <h1>SINE<em>RACE</em></h1>
+      <p class="tag">Race friends on the same hills. First to the finish line wins.</p>
+      <label for="name">Driver name</label>
+      <input id="name" maxlength="12" placeholder="Your name" autocomplete="off">
+      <label for="len" class="gap">Race length</label>
+      <select id="len">
+        <option value="200">Short - 200 m</option>
+        <option value="400" selected>Medium - 400 m</option>
+        <option value="600">Long - 600 m</option>
+      </select>
+      <div class="row"><button id="bCreate" class="big">CREATE ROOM</button></div>
+      <p class="hint">or join a friend's room</p>
+      <div class="row">
+        <input id="code" class="codein" maxlength="4" placeholder="CODE" autocomplete="off">
+        <button id="bJoin">JOIN</button>
+      </div>
+      <p class="err" id="eMsg"></p>
+      <div class="row"><a class="btnlink" href="index.html">&larr; Solo game</a></div>
+    </div>
+  </section>
+
+  <!-- Screen 2: lobby -->
+  <section id="lobby" class="screen hidden">
+    <div class="card">
+      <h2>Room code</h2>
+      <div class="code" id="rCode">----</div>
+      <p class="hint">Friends open <b id="rUrl"></b> and enter this code.</p>
+      <div id="plist" class="plist"></div>
+      <p class="hint" id="rInfo"></p>
+      <div class="row">
+        <button id="bStart" class="big hidden">START RACE</button>
+        <button id="bLeave">Leave</button>
+      </div>
+      <p class="hint hidden" id="lWait">Waiting for the host to start...</p>
+    </div>
+  </section>
+
+  <!-- Screen 3: results -->
+  <section id="results" class="screen hidden">
+    <div class="card wide">
+      <h2 id="rTitle">Results</h2>
+      <table class="lb"><thead><tr><th>#</th><th>Driver</th><th>Time</th><th>Crashes</th></tr></thead>
+        <tbody id="rBody"></tbody></table>
+      <div class="row">
+        <button id="bRematch" class="big hidden">&#8635; REMATCH</button>
+        <button id="bLeave2">Leave room</button>
+      </div>
+      <p class="hint hidden" id="rWait">Waiting for the host to start a rematch...</p>
+    </div>
+  </section>
+
+  <!-- on-screen controls for phones -->
+  <div id="touch" class="hidden">
+    <button id="tBrake">BRAKE</button>
+    <button id="tGas">GAS</button>
+  </div>
+</div>
+
+<script src="physics.js"></script>
+<script src="race.js"></script>
+</body>
+</html>

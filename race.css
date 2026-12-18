@@ -1,0 +1,31 @@
+/* race.css - extra styles for the multiplayer page (style.css supplies the base look) */
+select { width: 100%; padding: .6em .8em; border-radius: .5em; border: 1px solid var(--line); background: #1a2340;
+  color: var(--txt); font: inherit; }
+select:focus { outline: 2px solid var(--gold); }
+label.gap { margin-top: .9em; }
+.codein { flex: 1.3; text-align: center; letter-spacing: .35em; font-weight: 800; text-transform: uppercase; }
+.err { color: var(--red); text-align: center; min-height: 1.3em; margin: .3em 0 0; }
+.btnlink { display: inline-block; padding: .5em 1em; color: var(--mut); text-decoration: none; font-size: .85em; }
+.btnlink:hover { color: var(--txt); }
+
+.code { font-size: 3.6em; font-weight: 900; letter-spacing: .25em; color: var(--gold); line-height: 1; margin: .1em 0 .2em .25em; }
+.plist { margin: .6em 0; text-align: left; }
+.plist .p { display: flex; align-items: center; gap: .7em; padding: .45em .6em; border-bottom: 1px solid var(--line); }
+.plist .p b { flex: 1; }
+.plist .p small { color: var(--mut); }
+.dot { width: 1em; height: 1em; border-radius: 50%; border: 2px solid #fff; flex: none; }
+
+#track { position: relative; height: .9em; margin: .5em .6em 0; background: rgba(255, 255, 255, .14); border-radius: 1em; }
+#track .d { position: absolute; top: 50%; width: 1.2em; height: 1.2em; margin: -.6em 0 0 -.6em; border-radius: 50%;
+  border: 2px solid #fff; transition: left .12s linear; }
+#track .me { width: 1.5em; height: 1.5em; margin: -.75em 0 0 -.75em; z-index: 2; }
+#track::after { content: ""; position: absolute; right: -.5em; top: -.3em; bottom: -.3em; width: .5em;
+  background: repeating-linear-gradient(#fff 0 .3em, #111 .3em .6em); border-radius: .1em; }
+
+#count { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 9em; font-weight: 900;
+  color: var(--gold); text-shadow: 0 .05em .25em rgba(0, 0, 0, .6); pointer-events: none; }
+#fin { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 1em; padding: .8em 1.6em; text-align: center; pointer-events: none; }
+#fin b { display: block; font-size: 1.9em; color: var(--gold); }
+#conn { position: absolute; left: 50%; bottom: .8em; transform: translateX(-50%); background: var(--red); color: #fff;
+  padding: .4em 1em; border-radius: 2em; font-size: .85em; font-weight: 700; }

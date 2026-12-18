@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sine Rider - Hill Climb</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="rotate">Please rotate your phone to landscape</div>
+
+<div id="wrap">
+  <canvas id="c" width="960" height="540"></canvas>
+
+  <!-- HUD (visible while playing) -->
+  <div id="hud" class="hidden">
+    <div class="stat"><span>DISTANCE</span><b id="hDist">0 m</b></div>
+    <div class="stat"><span>SCORE</span><b id="hScore">0</b></div>
+    <div class="stat"><span>COINS</span><b id="hCoins">0</b></div>
+    <div class="stat fuel"><span id="hFuelLabel">FUEL</span>
+      <div class="bar"><i id="hFuel"></i></div></div>
+    <div class="stat small"><span>BIOME</span><b id="hBiome">Meadow</b></div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- Screen 1: main menu -->
+  <section id="menu" class="screen">
+    <div class="card">
+      <h1>SINE<em>RIDER</em></h1>
+      <p class="tag">A hill-climb game whose hills are made of just two sine waves.</p>
+      <label for="name">Driver name</label>
+      <input id="name" maxlength="12" placeholder="Your name" autocomplete="off">
+      <div class="row">
+        <button id="bPlay" class="big">&#9654; PLAY</button>
+      </div>
+      <div class="row">
+        <a class="btnlink multi" href="race.html">&#9873; Multiplayer race</a>
+      </div>
+      <div class="row">
+        <button id="bHelp">How to play</button>
+        <button id="bBoard">Leaderboard</button>
+      </div>
+      <p class="hint">Best on this device: <b id="mBest">0</b></p>
+    </div>
+  </section>
+
+  <!-- Screen 2: how to play -->
+  <section id="help" class="screen hidden">
+    <div class="card wide">
+      <h2>How to play</h2>
+      <div class="cols">
+        <div>
+          <h3>Controls</h3>
+          <table class="plain">
+            <tr><td><kbd>&rarr;</kbd> <kbd>D</kbd></td><td>Gas (in the air: tilt nose up)</td></tr>
+            <tr><td><kbd>&larr;</kbd> <kbd>A</kbd></td><td>Brake / reverse (in the air: nose down)</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Restart</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Sound on / off</td></tr>
+            <tr><td><kbd>T</kbd></td><td>Show the car's 3 physics points</td></tr>
+            <tr><td>Phone</td><td>On-screen GAS and BRAKE buttons</td></tr>
+          </table>
+          <h3>Goal</h3>
+          <p>Drive as far as you can. The hills get taller and steeper the further you go. Pick up fuel cans, or the engine stops!</p>
+        </div>
+        <div>
+          <h3>Scoring</h3>
+          <table class="plain">
+            <tr><td>Distance</td><td>+1 per metre</td></tr>
+            <tr><td>Coin</td><td>+5 each</td></tr>
+            <tr><td>Air time</td><td>+20 per second (jumps over 0.35 s, safe landing)</td></tr>
+            <tr><td>Wheelie</td><td>+10 per second on the rear wheels only</td></tr>
+            <tr><td>Fuel can</td><td>+40 fuel</td></tr>
+          </table>
+          <h3>Game over</h3>
+          <p>Your roof touches the ground, or you run out of fuel and stop. Tip: let go of the gas on downhills to save fuel, and ease off if the nose lifts too high.</p>
+        </div>
+      </div>
+      <div class="row"><button class="back">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Screen 3: leaderboard -->
+  <section id="board" class="screen hidden">
+    <div class="card">
+      <h2>Top 10 drivers</h2>
+      <table class="lb"><thead><tr><th>#</th><th>Driver</th><th>Score</th><th>Dist</th></tr></thead>
+        <tbody id="lbBody"></tbody></table>
+      <p class="hint" id="lbNote"></p>
+      <div class="row"><button class="back">Back</button></div>
+    </div>
+  </section>
+
+  <!-- Screen 4: game over -->
+  <section id="over" class="screen hidden">
+    <div class="card wide">
+      <h2 id="oTitle">CRASHED!</h2>
+      <div class="cols">
+        <div>
+          <div class="score" id="oScore">0</div>
+          <p class="newbest hidden" id="oBest">NEW PERSONAL BEST!</p>
+          <table class="plain">
+            <tr><td>Distance</td><td id="oDist">0</td></tr>
+            <tr><td>Coins</td><td id="oCoins">0</td></tr>
+            <tr><td>Air time</td><td id="oAir">0</td></tr>
+            <tr><td>Wheelies</td><td id="oFlips">0</td></tr>
+          </table>
+          <p class="hint" id="oRank">Saving score...</p>
+        </div>
+        <div>
+          <table class="lb small"><thead><tr><th>#</th><th>Driver</th><th>Score</th></tr></thead>
+            <tbody id="oBoard"></tbody></table>
+        </div>
+      </div>
+      <div class="row">
+        <button id="bAgain" class="big">&#8635; PLAY AGAIN</button>
+        <button id="bMenu">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- on-screen controls for phones -->
+  <div id="touch" class="hidden">
+    <button id="tBrake">BRAKE</button>
+    <button id="tGas">GAS</button>
+  </div>
+</div>
+
+<script src="physics.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

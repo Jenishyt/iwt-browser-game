@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api.php", "destination": "/api/scores" },
+    { "source": "/room.php", "destination": "/api/room" }
+  ]
+}

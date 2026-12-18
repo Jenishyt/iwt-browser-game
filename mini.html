@@ -1,0 +1,16 @@
+<canvas id=c width=640 height=300 style=background:#8cf></canvas><script>
+g=c.getContext`2d`;M=Math;K=[];
+G=x=>250-27*M.atan(x/2700)*(M.sin(x/72)+M.sin(x/31));
+R=_=>P=[[90,200],[120,200],[105,182]].map(p=>[...p,...p]);R();
+onkeydown=e=>K[e.keyCode]=1;onkeyup=e=>K[e.keyCode]=0;
+setInterval(_=>{
+P.map(([x,y,u,v],i,A)=>A[i]=[1.99*x-.99*u,1.99*y-.99*v+.2,x,y]);
+for(j=6;j--;)[[0,1,30],[1,2,30],[2,0,30]].map(([a,b,r])=>{A=P[a];B=P[b];x=B[0]-A[0];y=B[1]-A[1];d=M.hypot(x,y);k=(d-r)/d/2;A[0]+=x*k;A[1]+=y*k;B[0]-=x*k;B[1]-=y*k}),
+P.slice(0,2).map(p=>p[1]>G(p[0])-8&&(p[1]=G(p[0])-8,p[2]-=(~~K[39]-~~K[37])*.03));
+P[2][1]>G(P[2][0])&&R();
+c.width=640;X=P[0][0]-120;
+g.beginPath();for(i=0;i<644;i+=4)g.lineTo(i,G(i+X));g.lineTo(640,300);g.lineTo(0,300);g.fillStyle='#4a4';g.fill();
+g.beginPath();P.map(p=>g.lineTo(p[0]-X,p[1]));g.closePath();g.stroke();
+P.slice(0,2).map(p=>{g.beginPath();g.arc(p[0]-X,p[1],8,0,7);g.stroke()});
+g.fillText(~~((P[0][0]-90)/20)+'m',9,15)
+},16)</script>

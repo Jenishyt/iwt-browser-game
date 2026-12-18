@@ -1,0 +1,20 @@
+SINE RIDER - how to run
+=======================
+
+SOLO GAME            open index.html through a PHP server (so the leaderboard can save)
+MULTIPLAYER RACE     open race.html
+
+A) On one laptop, over Wi-Fi or a hotspot (no internet needed)
+   1. Install PHP, or XAMPP.
+   2. Open a terminal in this folder and run:   php -S 0.0.0.0:8000
+      (XAMPP instead: copy the folder to C:\xampp\htdocs\sine-rider and start Apache)
+   3. Find the laptop's IP address:  Windows -> run "ipconfig" and read "IPv4 Address".
+   4. Everyone joins the SAME Wi-Fi, or the same hotspot (laptop hotspot or a phone hotspot).
+   5. Everyone opens   http://<laptop-ip>:8000/race.html     (XAMPP: http://<laptop-ip>/sine-rider/race.html)
+   6. One person taps CREATE ROOM and shares the 4-letter code. Others tap JOIN. The host taps START RACE.
+   If other devices cannot connect: allow PHP / Apache through Windows Firewall (private networks).
+
+B) On a free PHP host (InfinityFree etc.): upload everything. Multiplayer works over the internet too.
+   Make sure the data/ folder is writable.
+
+Controls: right arrow / D = gas, left arrow / A = brake, R = back to checkpoint (race). Phones: on-screen buttons.
